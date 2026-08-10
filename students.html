@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الطلاب</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">🧪 م. محمد وائل 🧬</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="register.html">تسجيل طالب</a></li>
+        <li class="nav-item"><a class="nav-link" href="students.html">الطلاب</a></li>
+        <li class="nav-item"><a class="nav-link" href="attendance.html">الحضور</a></li>
+        <li class="nav-item"><a class="nav-link" href="payments.html">المصروفات</a></li>
+        <li class="nav-item"><a class="nav-link" href="reports.html">التقارير</a></li>
+        <li class="nav-item"><a class="nav-link" href="absents.html">الغائبين</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3>قائمة الطلاب</h3>
+      <button class="btn btn-success" onclick="exportExcel('studentsTable','students.xlsx')">تصدير Excel</button>
+    </div>
+    
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <select id="filterGrade" class="form-select" onchange="loadStudents()">
+          <option value="">كل الصفوف</option>
+          <option>1 ابتدائي</option>
+          <option>2 ابتدائي</option>
+          <option>3 ابتدائي</option>
+          <option>4 ابتدائي</option>
+          <option>5 ابتدائي</option>
+          <option>6 ابتدائي</option>
+          <option>1 اعدادي</option>
+          <option>2 اعدادي</option>
+          <option>3 اعدادي</option>
+          <option>1 ثانوي</option>
+          <option>2 ثانوي</option>
+          <option>3 ثانوي</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <input type="text" id="searchStudent" class="form-control" placeholder="بحث بالاسم أو الكود...">
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle" id="studentsTable">
+        </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="studentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-3 text-center">
+      <h4 class="mb-4">البطاقة الشخصية للطالب</h4>
+      <p><strong>الاسم:</strong> <span id="cardName"></span></p>
+      <p><strong>الكود:</strong> <span id="cardCode"></span></p>
+      <p><strong>الهاتف:</strong> <span id="cardPhone"></span></p>
+      <div id="cardQR" class="my-3 d-flex justify-content-center"></div>
+      <button class="btn btn-success mb-2" onclick="downloadCardPDF()">تحميل البطاقة PDF</button>
+      <button class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
